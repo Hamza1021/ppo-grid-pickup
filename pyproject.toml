@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ppo-grid-pickup"
+version = "0.1.0"
+description = "Convolutional PPO for a time-constrained pickup and delivery grid world"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "torch>=2.2"]
+
+[project.optional-dependencies]
+tune = ["optuna>=3.6"]
+gym = ["gymnasium>=0.29"]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["grid_pickup*"]
