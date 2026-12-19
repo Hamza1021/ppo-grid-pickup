@@ -54,7 +54,7 @@ Use Python 3.10+ and run from the repository root. CPU works for smoke tests; su
 ```bash
 python -m venv .venv
 source .venv/bin/activate  # macOS / Linux
-pip install -e '.[tune,dev]'
+pip install -e '.[tune,dev,gym]'
 ```
 
 On Windows activate with `.venv\Scripts\activate`. The optional Gymnasium adapter can be installed with `pip install -e '.[gym]'`.
@@ -152,7 +152,7 @@ Each episode file requires `step`, `vertical_idx`, `horizontal_idx` columns. An 
 python -m pytest -q
 ```
 
-Development check: 8 tests passed, with 1 optional Gymnasium test skipped because Gymnasium was unavailable in the test runtime. Tests cover rewards, blocked cells, request expiry, seeded episode ordering, split integrity, terminal handling, GAE, exact rollout budgets, checkpoint evaluation and validation-only tuning. No long-run replication or training-performance claim is made.
+All nine tests passed on Python 3.12 with PyTorch 2.8 CPU, Gymnasium and Optuna installed. Tests cover rewards, blocked cells, request expiry, seeded episode ordering, split integrity, terminal handling, GAE, exact rollout budgets, checkpoint evaluation and validation-only tuning. No long-run replication or training-performance claim is made.
 
 ## Background and attribution
 
